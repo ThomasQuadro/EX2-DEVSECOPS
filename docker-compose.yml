@@ -1,0 +1,18 @@
+services:
+  semgrep:
+    build: .
+    image: devsecops-ex2-semgrep
+    volumes:
+      - ./target:/src:ro
+      - ./reports:/reports
+      - semgrep-config:/root/.semgrep
+    command:
+      - scan
+      - --config=auto
+      - --config=p/security-audit
+      - --config=p/owasp-top-ten
+      - --json
+      - --output=/reports/semgrep-report.json
+
+volumes:
+  semgrep-config:

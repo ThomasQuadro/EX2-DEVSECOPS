@@ -1,0 +1,25 @@
+rules:
+  - id: jinja2-ssti-template-render
+    languages: [python]
+    severity: ERROR
+    message: >
+      Server-Side Template Injection (SSTI). Un Template Jinja2 est construit
+      dynamiquement puis rendu. Si le contenu intègre une entrée utilisateur,
+      un attaquant peut exécuter du code côté serveur (RCE).
+    metadata:
+      owasp: "A03:2021 - Injection"
+      cwe: "CWE-94: Code Injection"
+    patterns:
+      - pattern: Template(...).render(...)
+
+  - id: hardcoded-secret-token
+    languages: [python]
+    severity: ERROR
+    message: >
+      Secret codé en dur dans le code source. Doit être chargé depuis une
+      variable d'environnement ou un coffre-fort (Vault, Secrets Manager).
+    metadata:
+      owasp: "A07:2021 - Identification and Authentication Failures"
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+    patterns:
+      - pattern-regex: '(?i)(secret|token|password|passwd|api_key)\s*=\s*["''][^"'']{6,}["'']'
